@@ -1,0 +1,9 @@
+# CODEOWNERS: GitHub automatically requests a review from these people
+# when a PR touches matching files.
+# Mentors: replace the examples below with real GitHub handles and uncomment.
+# Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# *              @mentor-handle
+# /client/       @frontend-mentor-handle
+# /server/       @backend-mentor-handle
+# /.github/      @devops-mentor-handle

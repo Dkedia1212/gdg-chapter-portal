@@ -1,0 +1,14 @@
+// Prisma schema: this is where the database tables are defined.
+// Docs: https://pris.ly/d/prisma-schema
+//
+// No models yet. Issue #8 designs the schema (users, domains, memberships,
+// tasks, events, transactions, ...). See docs/data-model.md.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
