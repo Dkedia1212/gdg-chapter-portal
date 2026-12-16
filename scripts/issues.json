@@ -1,0 +1,534 @@
+[
+  {
+    "number": 1,
+    "title": "Create repo folder structure (`/client`, `/server`, `/docs`) and base README",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["chore", "role: devops", "easy", "P0"],
+    "body": "## Description\n\nThe starter scaffold already created `client/`, `server/`, `docs/` and a base README. This issue is to check that every team member can clone the repo and run both apps by following only the README, and to fix anything that is unclear or wrong.\n\n## Acceptance criteria\n\n- [ ] Two team members on different machines (ideally one Windows, one macOS/Linux) clone the repo and run `npm run dev` in `client/` and `server/` using only the README\n- [ ] http://localhost:4000/api/health returns `{\"status\":\"ok\"}` and the client page shows \"API status: ok\"\n- [ ] Any missing or confusing setup step is fixed in the README through a PR\n- [ ] The folder map in the README matches the actual folders\n\n## Depends on\n\nNone\n\n## Role / Difficulty / Priority\n\n- **Role:** devops\n- **Difficulty:** easy\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nRead the README top to bottom as if you were new. If you had to ask someone a question to get it running, the README needs that answer.\n"
+  },
+  {
+    "number": 2,
+    "title": "Add branch protection on `main`, PR template and CODEOWNERS (require 1 review)",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["chore", "role: devops", "easy", "P1"],
+    "body": "## Description\n\nBranch protection, the PR template and a placeholder CODEOWNERS were set up with the repo. This issue is to verify they work as intended and to fill in CODEOWNERS with the mentors' real GitHub handles so reviews are requested automatically.\n\n## Acceptance criteria\n\n- [ ] A test push directly to `main` is rejected by GitHub\n- [ ] A PR cannot be merged without 1 approval and green CI checks\n- [ ] `.github/CODEOWNERS` lists real mentor handles for `/client/`, `/server/` and `/.github/`\n- [ ] Opening a PR auto-requests the right reviewer and shows the PR template\n\n## Depends on\n\n#1\n\n## Role / Difficulty / Priority\n\n- **Role:** devops\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nRead GitHub's docs on \"About protected branches\" and \"About code owners\". Test on a throwaway branch, not on real work.\n"
+  },
+  {
+    "number": 3,
+    "title": "Create labels, issue templates and the GitHub Projects board",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["chore", "role: lead", "easy", "P1"],
+    "body": "## Description\n\nLabels, issue templates and the \"GDG Portal Board\" project were created during setup. The team lead should check they fit how the team actually works, add any missing views (e.g. per milestone or per role) and make sure everyone knows how to move cards.\n\n## Acceptance criteria\n\n- [ ] Every open issue has a role, difficulty, type and priority label\n- [ ] The board has Backlog, In Progress, In Review and Done columns and all issues are on it\n- [ ] At least one extra board view exists (e.g. grouped by milestone or filtered by your team)\n- [ ] Every team member has moved a card at least once\n\n## Depends on\n\n#1\n\n## Role / Difficulty / Priority\n\n- **Role:** lead\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nGitHub Projects docs: \"About Projects\". Views are free, so make whatever helps your team see its work.\n"
+  },
+  {
+    "number": 4,
+    "title": "Write CONTRIBUTING.md (branch naming, commit style, PR and review rules)",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["docs", "role: qa-docs", "easy", "P1"],
+    "body": "## Description\n\nA first version of CONTRIBUTING.md exists. Review it with your team, make it match how you actually work, and add anything a newcomer would still need (for example how to resolve a merge conflict or update a branch from `main`).\n\n## Acceptance criteria\n\n- [ ] CONTRIBUTING.md covers branch naming, Conventional Commits, the PR template and review rules\n- [ ] A short \"how to update your branch from main\" section is added\n- [ ] A short \"how to resolve a merge conflict\" section is added\n- [ ] At least two teammates have read it and approved the PR\n\n## Depends on\n\n#1\n\n## Role / Difficulty / Priority\n\n- **Role:** qa-docs\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nConventional Commits spec: https://www.conventionalcommits.org. Keep the language simple; your readers are new to Git.\n"
+  },
+  {
+    "number": 5,
+    "title": "Review and finalize the tech stack; record the decision in `docs/decisions.md`",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["docs", "role: lead", "medium", "P0"],
+    "body": "## Description\n\nA proposed stack (React + Vite + Tailwind, Express, PostgreSQL + Prisma, JWT + Google Sign-In) is recorded in `docs/decisions.md` as \"Proposed\". The team should discuss it, agree or change it with reasons, and mark the decision as accepted so everyone builds on the same foundation.\n\n## Acceptance criteria\n\n- [ ] The team has discussed the proposed stack (note who attended and the outcome in the decision record)\n- [ ] Any change from the proposal is written down with a reason\n- [ ] Decision 001 status is changed from \"Proposed\" to \"Accepted\"\n- [ ] A hosting plan for the database and app is noted (can be revisited in #72)\n\n## Depends on\n\nNone\n\n## Role / Difficulty / Priority\n\n- **Role:** lead\n- **Difficulty:** medium\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nA decision record is short: context, decision, consequences. Changing your mind later is fine; just add a new entry.\n"
+  },
+  {
+    "number": 6,
+    "title": "Wireframes: login, member dashboard, domain lead dashboard, super admin dashboard",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["feature", "role: design", "medium", "P0"],
+    "body": "## Description\n\nLow-fidelity wireframes give the whole team a shared picture of the main screens before anyone writes UI code. Each dashboard shows different data depending on the role (member, domain lead, super admin), so the wireframes should make those differences obvious.\n\n## Acceptance criteria\n\n- [ ] Wireframes exist for login, member dashboard, domain lead dashboard and super admin dashboard\n- [ ] Each dashboard wireframe lists which data it shows (tasks, deadlines, events, stats, finance summary)\n- [ ] Navigation (sidebar items) per role is shown\n- [ ] Wireframes are linked from `docs/` (Figma link or exported images) and reviewed by the frontend and backend people\n\n## Depends on\n\nNone\n\n## Role / Difficulty / Priority\n\n- **Role:** design\n- **Difficulty:** medium\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nLow fidelity means boxes and labels, not colours. Figma, Excalidraw or paper photos are all fine.\n"
+  },
+  {
+    "number": 7,
+    "title": "Design system: colour palette, typography, buttons, inputs, cards, tables, modals",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["feature", "role: design", "medium", "P0"],
+    "body": "## Description\n\nA small design system keeps every page looking consistent even though many people build them. Define the core tokens and components once so frontend issues can reuse them instead of inventing new styles.\n\n## Acceptance criteria\n\n- [ ] Colour palette (primary, neutral, success, warning, danger) defined, including dark-mode equivalents for #64\n- [ ] Type scale (headings, body, small) chosen\n- [ ] Button, input, card, table and modal designs documented with their states (hover, disabled, error)\n- [ ] Tokens are added to the Tailwind setup in `client/src/index.css` using `@theme`\n- [ ] Colours meet WCAG AA contrast for text\n\n## Depends on\n\n#6\n\n## Role / Difficulty / Priority\n\n- **Role:** design\n- **Difficulty:** medium\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nTailwind v4 uses `@theme` in CSS for custom colours (see tailwindcss.com/docs/theme). Check contrast with webaim.org/resources/contrastchecker.\n"
+  },
+  {
+    "number": 8,
+    "title": "Database schema and ER diagram (all tables in Section 1)",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["feature", "role: backend", "hard", "P0"],
+    "body": "## Description\n\nDesign the PostgreSQL schema for the whole portal and write it in `server/prisma/schema.prisma`. Remember that roles are per domain: use a `memberships (user_id, domain_id, role)` table, not a role column on users. See `docs/data-model.md` for the list of tables.\n\n## Acceptance criteria\n\n- [ ] All 15 tables from `docs/data-model.md` exist as Prisma models with relations\n- [ ] Roles are stored in `memberships`; chapter-wide roles (super admin, treasurer) have a clear, documented home\n- [ ] Task status and priority use enums; status values match To Do / In Progress / In Review / Done\n- [ ] `npx prisma migrate dev` creates the database without errors\n- [ ] An ER diagram is added to `docs/data-model.md`\n\n## Depends on\n\n#5\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nThis is large. Consider doing auth/domain/task tables first and the rest in a follow-up; discuss with your mentor. Prisma docs: \"Relations\" and \"Enums\".\n"
+  },
+  {
+    "number": 9,
+    "title": "Role-permission matrix document (who can do what, per module)",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["docs", "role: backend", "medium", "P0"],
+    "body": "## Description\n\nBefore building RBAC (#18), write down exactly which role can do which action in each module. This matrix becomes the specification for the middleware and for the permission tests (#67).\n\n## Acceptance criteria\n\n- [ ] `docs/roles-and-permissions.md` has a matrix covering Tasks, Dashboards, Events, Finance, Domains/Users and Extras\n- [ ] Each row is a concrete action (e.g. \"approve task to Done\") and each column a role (Super Admin, Domain Lead, Member, Treasurer)\n- [ ] Domain scoping is explicit (e.g. \"Lead: only in their own domain\")\n- [ ] Reviewed and approved by the team lead and a mentor\n\n## Depends on\n\n#5\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nThink in verbs: create, view, edit, delete, approve. When unsure, the safer default is \"no access\".\n"
+  },
+  {
+    "number": 10,
+    "title": "API contract draft (endpoints, request/response shapes)",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["docs", "role: backend", "medium", "P0"],
+    "body": "## Description\n\nAgree on the REST endpoints before frontend and backend build them in parallel. With a written contract, frontend developers can mock responses while the backend is still being built.\n\n## Acceptance criteria\n\n- [ ] `docs/api.md` lists endpoints for auth, domains, memberships, tasks, events and finance\n- [ ] Each endpoint has method, path, who can call it, request body and example response\n- [ ] Error response format is defined once and used everywhere (e.g. `{ \"error\": \"message\" }`)\n- [ ] Status codes are listed (200, 201, 400, 401, 403, 404)\n\n## Depends on\n\n#8, #9\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nRead about REST naming (plural nouns, e.g. `GET /api/tasks/:id`). Keep it a draft; it will change.\n"
+  },
+  {
+    "number": 11,
+    "title": "Set up CI with GitHub Actions (lint and build on every PR)",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["chore", "role: devops", "medium", "P1"],
+    "body": "## Description\n\nA basic CI workflow (`.github/workflows/ci.yml`) already runs lint and build for `client` and `server` on every PR. This issue is to understand it, extend it as the stack is finalized, and add a test step once tests exist.\n\n## Acceptance criteria\n\n- [ ] The DevOps owner can explain each step of `ci.yml` to the team\n- [ ] CI fails on a PR that introduces a lint error (demonstrate on a test branch)\n- [ ] A `npm test` step runs for both packages (it may run zero tests for now)\n- [ ] README has a CI status badge\n\n## Depends on\n\n#1, #5\n\n## Role / Difficulty / Priority\n\n- **Role:** devops\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nGitHub Actions docs: \"Understanding GitHub Actions\". Keep the job names `client` and `server`; branch protection depends on them.\n"
+  },
+  {
+    "number": 12,
+    "title": "Env config, `.env.example` and database seed script",
+    "milestone": "M1: Setup and Planning",
+    "labels": ["chore", "role: backend", "easy", "P1"],
+    "body": "## Description\n\nEvery developer needs a working local database with some starting data. `server/.env.example` exists already; add a Prisma seed script that creates a super admin, a few domains and memberships so the app is usable right after setup.\n\n## Acceptance criteria\n\n- [ ] `server/.env.example` lists every variable the server reads, with comments\n- [ ] `npx prisma db seed` creates at least 1 super admin, 3 domains and a few members with memberships\n- [ ] Running the seed twice does not crash or create duplicates\n- [ ] README explains how to create the database, migrate and seed\n\n## Depends on\n\n#8\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 1 (M1: Setup and Planning)\n\n## Notes for beginners\n\nPrisma docs: \"Seeding your database\". Use `upsert` to make the seed safe to rerun. Never put real passwords in the seed.\n"
+  },
+  {
+    "number": 13,
+    "title": "App shell: layout, navbar, sidebar and routing",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nBuild the frame every page lives in: a top navbar, a sidebar and a content area, with React Router routes for the main sections. Later issues will plug their pages into this shell.\n\n## Acceptance criteria\n\n- [ ] A layout component renders navbar, sidebar and page content via React Router's `<Outlet />`\n- [ ] Placeholder routes exist for Dashboard, Tasks, Events, Finance, Admin and Profile\n- [ ] A 404 page shows for unknown URLs\n- [ ] The sidebar collapses into a menu on small screens\n- [ ] Uses the colours and components from the design system (#7)\n\n## Depends on\n\n#7\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nReact Router docs: \"Layout routes\" and `<Outlet />`. Keep the layout in one file to start with.\n"
+  },
+  {
+    "number": 14,
+    "title": "Login and signup pages with form validation",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: frontend", "easy", "P1"],
+    "body": "## Description\n\nCreate the login and signup pages that members will see first. Validate input in the browser so users get quick feedback before the request goes to the API.\n\n## Acceptance criteria\n\n- [ ] Login page has email, password and a \"Sign in with Google\" button (button can be inactive until #16)\n- [ ] Signup page has name, email, password and confirm password\n- [ ] Inline error messages for empty fields, invalid email and mismatched passwords\n- [ ] Submit button is disabled while the request is in progress\n- [ ] Every input has a visible `<label>`\n\n## Depends on\n\n#7\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nStart with plain `useState` for form fields; you do not need a form library. Use `<input type=\"email\">` for free browser validation.\n"
+  },
+  {
+    "number": 15,
+    "title": "Auth API: register, login, logout, token/session handling",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: backend", "hard", "P0"],
+    "body": "## Description\n\nImplement email/password authentication. On login the server issues a JWT stored in an httpOnly cookie so frontend JavaScript never touches the token. Every other protected feature depends on this.\n\n## Acceptance criteria\n\n- [ ] `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout` and `GET /api/auth/me` work as described in the API contract\n- [ ] Passwords are hashed with bcrypt (never stored in plain text)\n- [ ] The JWT is set in an httpOnly, SameSite cookie and cleared on logout\n- [ ] Wrong credentials return 401 with a generic message (do not reveal whether the email exists)\n- [ ] An `requireAuth` middleware attaches the current user to `req.user`\n\n## Depends on\n\n#8, #10\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nRead about httpOnly cookies and why they protect against XSS. Libraries: `bcrypt`, `jsonwebtoken`. Keep `JWT_SECRET` in `.env`.\n"
+  },
+  {
+    "number": 16,
+    "title": "Google Sign-In integration",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nLet members sign in with their Google account. The server verifies the Google ID token, finds or creates the user, then issues the same session cookie as normal login.\n\n## Acceptance criteria\n\n- [ ] A Google OAuth client ID is created and its setup documented in the README\n- [ ] `POST /api/auth/google` verifies the ID token with Google's library and logs the user in\n- [ ] A first-time Google user gets an account; a returning user is matched by email\n- [ ] The \"Sign in with Google\" button on the login page works end to end\n\n## Depends on\n\n#15\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nRead Google Identity Services docs (\"Verify the Google ID token on your server side\"). Library: `google-auth-library`.\n"
+  },
+  {
+    "number": 17,
+    "title": "Auth state management and protected routes on the frontend",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nThe frontend must know who is logged in and keep logged-out users away from internal pages. Store the current user in a React context and wrap protected routes.\n\n## Acceptance criteria\n\n- [ ] An `AuthContext` loads the current user from `GET /api/auth/me` on app start\n- [ ] Logged-out users visiting a protected page are redirected to `/login`\n- [ ] After login the user returns to the page they first tried to open\n- [ ] Logout clears the user and redirects to `/login`\n- [ ] A loading state shows while the user is being fetched (no flash of the login page)\n\n## Depends on\n\n#13, #15\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nReact docs: \"Passing data deeply with context\". Use `fetch` with `credentials: 'include'` so the cookie is sent.\n"
+  },
+  {
+    "number": 18,
+    "title": "RBAC middleware (checks role plus domain on every API route)",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: backend", "hard", "P0"],
+    "body": "## Description\n\nWrite middleware that decides whether the current user may perform an action, based on their memberships. Because roles are per domain, the check must consider both the role and the domain of the resource being accessed.\n\n## Acceptance criteria\n\n- [ ] A reusable middleware such as `requireRole('lead', { domainFrom: ... })` exists\n- [ ] Super admin passes every check; treasurer passes finance checks\n- [ ] A lead of domain A is rejected (403) on domain B resources\n- [ ] Unauthenticated requests get 401, unauthorized get 403\n- [ ] Usage is documented with an example in a code comment\n\n## Depends on\n\n#9, #15\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nFollow the matrix in `docs/roles-and-permissions.md`. Write the decision logic as a plain function first so it is easy to test (#67).\n"
+  },
+  {
+    "number": 19,
+    "title": "Role-based sidebar and navigation (hide what the user can't access)",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nShow each user only the sections they can use: members should not see Admin or the full Finance ledger. Hiding links is a usability feature; the API still enforces permissions.\n\n## Acceptance criteria\n\n- [ ] Sidebar items are driven by a config array with the roles allowed for each item\n- [ ] Member, domain lead, treasurer and super admin each see the correct items\n- [ ] Visiting a hidden page directly shows a \"Not authorized\" page instead of crashing\n- [ ] Users in multiple domains see the union of what their roles allow\n\n## Depends on\n\n#17, #18\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nHiding UI is not security; the server check (#18) is. Keep the role logic in one helper so it is not repeated in every component.\n"
+  },
+  {
+    "number": 20,
+    "title": "Domain CRUD API (super admin only)",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: backend", "easy", "P1"],
+    "body": "## Description\n\nDomains like Web Dev and Cloud are configured by the super admin, never hardcoded. Build the endpoints to list, create, edit and archive them.\n\n## Acceptance criteria\n\n- [ ] `GET /api/domains` lists active domains for any logged-in user\n- [ ] `POST`, `PATCH` and archive endpoints work for super admin only (403 for others)\n- [ ] Domain names are unique; duplicates return 400 with a clear message\n- [ ] Archiving hides a domain without deleting its tasks\n\n## Depends on\n\n#18\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nPrefer an `archived` flag over deleting rows, so history is kept. Use the RBAC middleware from #18.\n"
+  },
+  {
+    "number": 21,
+    "title": "Domain management UI (create, edit, archive domains)",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nGive the super admin a page to manage domains without touching the database. It uses the domain API from #20.\n\n## Acceptance criteria\n\n- [ ] Admin page lists domains with name, description and member count\n- [ ] Create and edit use a modal form with validation\n- [ ] Archive asks for confirmation before calling the API\n- [ ] API errors (e.g. duplicate name) are shown to the user\n- [ ] Page is only reachable by super admin\n\n## Depends on\n\n#13, #20\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nReuse the modal and table components from the design system. Refetch the list after each change to keep it simple.\n"
+  },
+  {
+    "number": 22,
+    "title": "Membership API: assign a user to a domain with a role (member or lead)",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nMemberships connect users to domains with a role. A user can be a member in one domain and a lead in another, so this API manages rows in the `memberships` table.\n\n## Acceptance criteria\n\n- [ ] Endpoints to list, add, change role and remove a membership\n- [ ] Only super admin can assign or change leads; leads can add members to their own domain (per the matrix)\n- [ ] A user cannot have two memberships in the same domain\n- [ ] Role changes are recorded for the audit log (#62) or marked with a TODO comment\n\n## Depends on\n\n#8, #18\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nUse a unique constraint on `(userId, domainId)` in Prisma so the database prevents duplicates for you.\n"
+  },
+  {
+    "number": 23,
+    "title": "User management page for the super admin (list, search, assign domains and roles)",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nThe super admin needs one place to see every user and manage their domain memberships and roles.\n\n## Acceptance criteria\n\n- [ ] Table of users with name, email and their domains/roles\n- [ ] Search by name or email\n- [ ] Add a user to a domain with a role, change a role, remove a membership\n- [ ] Changes show success or error feedback\n- [ ] Only super admin can open the page\n\n## Depends on\n\n#22\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nSearch can be done on the client for now (the user list is small). Debounce the search input if you filter on the server.\n"
+  },
+  {
+    "number": 24,
+    "title": "User profile page (view and edit, domains, contribution summary)",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: frontend", "easy", "P2"],
+    "body": "## Description\n\nMembers can see and edit their own profile and see which domains they belong to. The contribution summary can show placeholders until #44 and #63 exist.\n\n## Acceptance criteria\n\n- [ ] Profile shows name, email, avatar and domains with roles\n- [ ] User can edit their name (and avatar URL) and save\n- [ ] A contribution summary area shows tasks completed (placeholder until #44)\n- [ ] Users cannot edit other users' profiles\n\n## Depends on\n\n#17\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** easy\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nThe API part (e.g. `PATCH /api/users/me`) is small; build it in the same PR or pair with a backend teammate.\n"
+  },
+  {
+    "number": 25,
+    "title": "Forgot and reset password flow",
+    "milestone": "M2: Auth, Roles and Domains",
+    "labels": ["feature", "role: backend", "medium", "P2"],
+    "body": "## Description\n\nUsers who forget their password request a reset link. The server creates a short-lived, single-use token and the user sets a new password with it.\n\n## Acceptance criteria\n\n- [ ] `POST /api/auth/forgot-password` creates a reset token and always returns the same response (do not reveal if the email exists)\n- [ ] Tokens expire (e.g. 30 minutes) and can only be used once\n- [ ] `POST /api/auth/reset-password` sets a new hashed password\n- [ ] In development the reset link is logged to the console instead of emailed\n- [ ] Frontend pages for \"forgot\" and \"reset\" exist\n\n## Depends on\n\n#15\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 2 (M2: Auth, Roles and Domains)\n\n## Notes for beginners\n\nStore a hash of the token, not the token itself. Node's `crypto.randomBytes` generates good tokens.\n"
+  },
+  {
+    "number": 26,
+    "title": "Task model and CRUD API (scoped by domain permissions)",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: backend", "hard", "P0"],
+    "body": "## Description\n\nTasks are the heart of the portal. Build the endpoints to create, read, update and delete tasks, scoped so that users only see and change tasks they are allowed to under the permission matrix.\n\n## Acceptance criteria\n\n- [ ] `GET /api/tasks` returns only tasks the user may see (own tasks for members, domain tasks for leads, all for super admin)\n- [ ] `POST /api/tasks` lets leads create tasks in their own domain only\n- [ ] `GET`, `PATCH`, `DELETE /api/tasks/:id` respect the same rules (403 otherwise)\n- [ ] Input is validated (title required, valid domain, deadline is a date)\n- [ ] Responses match the API contract (#10)\n\n## Depends on\n\n#8, #18\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nThis is a big one; pair up or split read vs write endpoints with your mentor's OK. Put the \"which tasks can this user see\" query in one function.\n"
+  },
+  {
+    "number": 27,
+    "title": "Create-task form for leads (title, description, domain, assignees, priority, deadline)",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nLeads need a form to create tasks for their domain and assign them to members.\n\n## Acceptance criteria\n\n- [ ] Form fields: title, description, domain, assignees, priority, deadline\n- [ ] Domain dropdown only shows domains where the user is lead (all for super admin)\n- [ ] Assignee picker only lists members of the selected domain\n- [ ] Validation errors shown inline; success redirects to the new task\n- [ ] Deadline uses `<input type=\"date\">`\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nNative date inputs are fine; no date-picker library needed.\n"
+  },
+  {
+    "number": 28,
+    "title": "Multi-assignee support and reassignment",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nA task can have several assignees (the `task_assignees` table). Leads must be able to add, remove and replace assignees.\n\n## Acceptance criteria\n\n- [ ] Creating a task accepts a list of assignee IDs\n- [ ] An endpoint adds/removes assignees on an existing task\n- [ ] Only members of the task's domain can be assigned\n- [ ] Assigned members see the task in their task list\n- [ ] Reassignment is noted for notifications (#61) or marked with a TODO comment\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nPrisma many-to-many relations: read \"Many-to-many relations\" (explicit relation table).\n"
+  },
+  {
+    "number": 29,
+    "title": "\"My Tasks\" page for members with a status filter",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nMembers need one page listing every task assigned to them across all domains, filterable by status.\n\n## Acceptance criteria\n\n- [ ] Lists the current user's tasks with title, domain, deadline, priority and status\n- [ ] Filter by status (All, To Do, In Progress, In Review, Done)\n- [ ] Clicking a task opens its detail page (#33)\n- [ ] Empty state shown when there are no tasks\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nKeep the filter in the URL (`?status=todo`) with `useSearchParams` so it survives a refresh.\n"
+  },
+  {
+    "number": 30,
+    "title": "Status update API (To Do → In Progress → In Review) and lead approval to Done",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: backend", "hard", "P0"],
+    "body": "## Description\n\nEnforce the task workflow on the server: assignees move a task forward to In Review, and only a lead of that domain (or super admin) can approve it to Done or send it back.\n\n## Acceptance criteria\n\n- [ ] Assignees can move To Do → In Progress → In Review\n- [ ] Only a domain lead or super admin can move In Review → Done, or reject back to In Progress\n- [ ] Invalid transitions (e.g. To Do → Done) return 400\n- [ ] Rejections accept an optional reason, stored as a comment\n- [ ] Every status change is logged (activity log #62 or a TODO)\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nWrite the allowed transitions as a small lookup object and test it on its own. Read about \"state machines\" for the idea.\n"
+  },
+  {
+    "number": 31,
+    "title": "Status update UI for members and review/approve/reject UI for leads",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nGive members buttons to move their task forward and give leads a review queue to approve or reject tasks in review.\n\n## Acceptance criteria\n\n- [ ] Task detail shows only the status buttons the current user may use\n- [ ] Leads see a \"Review queue\" of In Review tasks in their domains\n- [ ] Approve and reject (with optional reason) call the API and update the UI\n- [ ] Errors from the API are shown, not swallowed\n\n## Depends on\n\n#30\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nLet the API be the source of truth: after an action, refetch the task instead of guessing its new state.\n"
+  },
+  {
+    "number": 32,
+    "title": "Kanban board for the domain (drag and drop between columns)",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: frontend", "hard", "P1"],
+    "body": "## Description\n\nLeads and members see their domain's tasks as a board with To Do, In Progress, In Review and Done columns, and move tasks by dragging.\n\n## Acceptance criteria\n\n- [ ] Board shows a column per status with task cards (title, assignees, deadline)\n- [ ] Dragging a card calls the status API; invalid moves snap back with a message\n- [ ] Members cannot drag to Done; leads can\n- [ ] The board also works without drag and drop (e.g. a status menu on each card) for keyboard users\n\n## Depends on\n\n#30\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nTry the native HTML Drag and Drop API before adding a library. The keyboard fallback is required, not optional.\n"
+  },
+  {
+    "number": 33,
+    "title": "Task detail page with comments",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nEach task gets its own page showing all its details, assignees, status and a comment thread.\n\n## Acceptance criteria\n\n- [ ] Shows title, description, domain, assignees, priority, deadline, status, links/attachments\n- [ ] Comments listed oldest first with author and time\n- [ ] Users can add a comment; it appears without a page reload\n- [ ] Users can delete their own comments\n\n## Depends on\n\n#34\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nRender user text as plain text (React does this by default). Never use `dangerouslySetInnerHTML` for comments.\n"
+  },
+  {
+    "number": 34,
+    "title": "Task comments API",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: backend", "easy", "P1"],
+    "body": "## Description\n\nComments let assignees and leads discuss a task. Anyone who can see the task can comment on it.\n\n## Acceptance criteria\n\n- [ ] `GET /api/tasks/:id/comments` and `POST /api/tasks/:id/comments` work\n- [ ] Only users who can see the task can read or add comments\n- [ ] Users can delete their own comments; leads/admins can delete any in their domain\n- [ ] Empty comments are rejected with 400\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nReuse the \"can this user see this task\" function from #26 instead of rewriting the check.\n"
+  },
+  {
+    "number": 35,
+    "title": "Links and attachments on tasks",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: backend", "medium", "P2"],
+    "body": "## Description\n\nTasks often need reference links (designs, docs, PRs). Support adding links first; file uploads can come later.\n\n## Acceptance criteria\n\n- [ ] Users who can edit a task can add and remove links (URL + label)\n- [ ] URLs are validated (http/https only)\n- [ ] Links are returned with the task detail\n- [ ] A short note in `docs/decisions.md` says whether and how file uploads will be supported\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nLinks only is a fine first version; file storage (e.g. cloud buckets) adds a lot of work. Write down the decision instead of building it now.\n"
+  },
+  {
+    "number": 36,
+    "title": "Search, filters, sorting and pagination for tasks",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: frontend", "medium", "P2"],
+    "body": "## Description\n\nAs task lists grow, users need to find tasks quickly. Add search and filters to task lists and paginate long results.\n\n## Acceptance criteria\n\n- [ ] Search by title\n- [ ] Filter by domain, status, priority and assignee\n- [ ] Sort by deadline or priority\n- [ ] Pagination (or \"load more\") when there are more than 20 tasks\n- [ ] Filters are kept in the URL\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nAgree with the backend whether filtering happens in the API (`?status=&page=`) or the client. Server-side is better for large lists.\n"
+  },
+  {
+    "number": 37,
+    "title": "Deadline highlighting: overdue and due-soon badges",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: frontend", "easy", "P2"],
+    "body": "## Description\n\nMake deadlines visible at a glance with badges on task cards and lists.\n\n## Acceptance criteria\n\n- [ ] Tasks past their deadline (and not Done) show an \"Overdue\" badge\n- [ ] Tasks due within 48 hours show a \"Due soon\" badge\n- [ ] Badges use colour plus text (not colour alone)\n- [ ] The date logic lives in one small helper function\n\n## Depends on\n\n#29\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** easy\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nCompare dates with `Date` objects in the user's local time. Watch out for time zones when the deadline is stored as a date only.\n"
+  },
+  {
+    "number": 38,
+    "title": "Cross-domain task support (tasks involving more than one domain)",
+    "milestone": "M3: Task Management",
+    "labels": ["feature", "role: backend", "hard", "P2"],
+    "body": "## Description\n\nSome work spans domains (e.g. an event website needs Web Dev and Cloud). Design and implement how a task can belong to more than one domain and who may manage it.\n\n## Acceptance criteria\n\n- [ ] A short design note explains the approach and permission rules (added to `docs/decisions.md`)\n- [ ] A task can be linked to more than one domain\n- [ ] Leads of any linked domain can see the task; approval rules are defined and enforced\n- [ ] Existing single-domain tasks keep working\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 3 (M3: Task Management)\n\n## Notes for beginners\n\nProbably too large for one person: agree the design with your mentor before coding. It changes the schema, so coordinate with whoever owns #8.\n"
+  },
+  {
+    "number": 39,
+    "title": "Member dashboard: pending tasks, upcoming deadlines, upcoming events",
+    "milestone": "M4: Dashboards and Progress Tracking",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nThe member dashboard is the first thing members see after login. It answers \"what should I do next?\".\n\n## Acceptance criteria\n\n- [ ] Shows counts of the user's tasks per status\n- [ ] Lists the next 5 deadlines\n- [ ] Lists the next 3 upcoming events\n- [ ] Each item links to its detail page\n\n## Depends on\n\n#29, #47\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M4: Dashboards and Progress Tracking)\n\n## Notes for beginners\n\nFollow the member dashboard wireframe from #6. Reuse the task list and event components instead of building new ones.\n"
+  },
+  {
+    "number": 40,
+    "title": "Domain stats API: completion rate, overdue count, per-member workload",
+    "milestone": "M4: Dashboards and Progress Tracking",
+    "labels": ["feature", "role: backend", "hard", "P1"],
+    "body": "## Description\n\nLeads need numbers about their domain. This endpoint computes the stats in the database instead of sending every task to the browser.\n\n## Acceptance criteria\n\n- [ ] `GET /api/domains/:id/stats` returns completion rate, tasks per status and overdue count\n- [ ] Includes per-member open-task count and completed-task count\n- [ ] Only leads of that domain and super admin can call it\n- [ ] Counts are computed with database aggregates (`groupBy`/`count`), not by loading all tasks\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M4: Dashboards and Progress Tracking)\n\n## Notes for beginners\n\nPrisma docs: \"Aggregation, grouping, and summarizing\". Write down the definition of \"completion rate\" in a comment.\n"
+  },
+  {
+    "number": 41,
+    "title": "Domain lead dashboard with charts and a member progress table",
+    "milestone": "M4: Dashboards and Progress Tracking",
+    "labels": ["feature", "role: frontend", "hard", "P1"],
+    "body": "## Description\n\nLeads see how their domain is doing: progress charts and a table of each member's workload.\n\n## Acceptance criteria\n\n- [ ] Chart of tasks per status for the domain\n- [ ] Table of members with open tasks, completed tasks and overdue tasks\n- [ ] Domain switcher for leads of more than one domain\n- [ ] Overdue tasks list with links\n\n## Depends on\n\n#40\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M4: Dashboards and Progress Tracking)\n\n## Notes for beginners\n\nPick one small chart library (e.g. Recharts) and agree on it with #43 and #58 so the app does not use three.\n"
+  },
+  {
+    "number": 42,
+    "title": "Society-wide stats API (cross-domain aggregates)",
+    "milestone": "M4: Dashboards and Progress Tracking",
+    "labels": ["feature", "role: backend", "hard", "P1"],
+    "body": "## Description\n\nThe super admin needs chapter-wide numbers: how every domain compares, total tasks, and summaries of events and finance.\n\n## Acceptance criteria\n\n- [ ] `GET /api/stats/overview` returns per-domain completion rate and task counts\n- [ ] Includes upcoming event count and a finance summary (totals only)\n- [ ] Super admin only\n- [ ] Reuses the domain stats logic from #40 rather than duplicating it\n\n## Depends on\n\n#40\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M4: Dashboards and Progress Tracking)\n\n## Notes for beginners\n\nIf the finance tables are not ready yet, return `null` for that part and note it in the response docs.\n"
+  },
+  {
+    "number": 43,
+    "title": "Super admin dashboard: domain comparison, task totals, finance and event summary",
+    "milestone": "M4: Dashboards and Progress Tracking",
+    "labels": ["feature", "role: frontend", "hard", "P1"],
+    "body": "## Description\n\nThe super admin dashboard gives a chapter-wide view in one screen.\n\n## Acceptance criteria\n\n- [ ] Domain comparison chart (completion rate per domain)\n- [ ] Totals for tasks by status\n- [ ] Finance summary card (income, expense, balance) linking to the finance page\n- [ ] Upcoming events card\n\n## Depends on\n\n#42\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M4: Dashboards and Progress Tracking)\n\n## Notes for beginners\n\nLarge: split cards between teammates. Use the same chart library as #41.\n"
+  },
+  {
+    "number": 44,
+    "title": "Progress tracker per member (tasks done over time, on-time rate)",
+    "milestone": "M4: Dashboards and Progress Tracking",
+    "labels": ["feature", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nTrack each member's progress across the month: tasks completed per week and how often they finish on time.\n\n## Acceptance criteria\n\n- [ ] `GET /api/users/:id/progress` returns tasks completed per week\n- [ ] Returns on-time rate (completed on or before deadline / completed)\n- [ ] Members can see their own progress; leads see their domain members; admin sees all\n- [ ] Definitions are written in a code comment\n\n## Depends on\n\n#40\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M4: Dashboards and Progress Tracking)\n\n## Notes for beginners\n\nYou need the date a task reached Done. Check whether the schema stores it; if not, add a `completedAt` field with a migration.\n"
+  },
+  {
+    "number": 45,
+    "title": "Empty, loading and error states for all dashboards",
+    "milestone": "M4: Dashboards and Progress Tracking",
+    "labels": ["feature", "role: frontend", "easy", "P2"],
+    "body": "## Description\n\nDashboards should never show a blank screen. Add consistent loading, empty and error states.\n\n## Acceptance criteria\n\n- [ ] Shared `Loading`, `EmptyState` and `ErrorState` components exist\n- [ ] Every dashboard card uses them\n- [ ] Error state has a \"Try again\" button\n- [ ] Empty states say what the user can do next (e.g. \"No tasks yet\")\n\n## Depends on\n\n#39\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** easy\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 3 (M4: Dashboards and Progress Tracking)\n\n## Notes for beginners\n\nBuild the three components once in `client/src/components/` and reuse them everywhere.\n"
+  },
+  {
+    "number": 46,
+    "title": "Events CRUD API (admin and lead permissions)",
+    "milestone": "M5: Events",
+    "labels": ["feature", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nEvents (workshops, talks, meetups) are visible to all internal members. Admins and leads can create and manage them.\n\n## Acceptance criteria\n\n- [ ] `GET /api/events` and `GET /api/events/:id` available to all logged-in users\n- [ ] Create, edit and delete for super admin and leads (leads for their domain's events, per the matrix)\n- [ ] Fields include title, description, date/time, location, optional domain\n- [ ] Validation: end time is after start time\n\n## Depends on\n\n#18\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M5: Events)\n\n## Notes for beginners\n\nStore times in UTC in the database and format them in the browser.\n"
+  },
+  {
+    "number": 47,
+    "title": "Events list and calendar view visible to all members",
+    "milestone": "M5: Events",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nMembers browse upcoming events as a list or as a month calendar.\n\n## Acceptance criteria\n\n- [ ] List view of upcoming events, soonest first\n- [ ] Month calendar view with events on their days\n- [ ] Toggle between list and calendar\n- [ ] Past events can be shown with a filter\n\n## Depends on\n\n#46\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M5: Events)\n\n## Notes for beginners\n\nA simple CSS grid of days is enough for the calendar. Add a library only if the team agrees it is needed.\n"
+  },
+  {
+    "number": 48,
+    "title": "Event detail page with RSVP or volunteer sign-up",
+    "milestone": "M5: Events",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nEach event has a page with its details where members RSVP or sign up to volunteer.\n\n## Acceptance criteria\n\n- [ ] Shows title, time, location, description and linked domain\n- [ ] RSVP and volunteer buttons that reflect the user's current choice\n- [ ] Users can cancel their RSVP\n- [ ] Organisers (lead/admin) see the attendee list\n\n## Depends on\n\n#49\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M5: Events)\n\n## Notes for beginners\n\nUpdate the button state from the API response so it stays correct after a refresh.\n"
+  },
+  {
+    "number": 49,
+    "title": "RSVP API and attendee list",
+    "milestone": "M5: Events",
+    "labels": ["feature", "role: backend", "easy", "P1"],
+    "body": "## Description\n\nMembers RSVP to events as attendee or volunteer. Organisers need the attendee list.\n\n## Acceptance criteria\n\n- [ ] `POST /api/events/:id/rsvp` with type `attending` or `volunteer`; `DELETE` cancels\n- [ ] One RSVP per user per event\n- [ ] `GET /api/events/:id/rsvps` for leads/admin returns the attendee list\n- [ ] Members can see their own RSVP status on the event\n\n## Depends on\n\n#46\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 3 (M5: Events)\n\n## Notes for beginners\n\nUse a unique constraint on `(eventId, userId)` and `upsert` so changing an RSVP is one call.\n"
+  },
+  {
+    "number": 50,
+    "title": "Link tasks to an event (event checklist: venue, posters, speakers)",
+    "milestone": "M5: Events",
+    "labels": ["feature", "role: backend", "medium", "P2"],
+    "body": "## Description\n\nRunning an event takes many tasks. Link tasks to an event so organisers see a checklist and its progress.\n\n## Acceptance criteria\n\n- [ ] A task can optionally reference an event\n- [ ] `GET /api/events/:id/tasks` returns linked tasks with status\n- [ ] Event detail can show \"X of Y tasks done\"\n- [ ] Permissions follow the task rules from #26\n\n## Depends on\n\n#26, #46\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 3 (M5: Events)\n\n## Notes for beginners\n\nAn optional `eventId` on tasks is usually enough. Check with the #8 owner before changing the schema.\n"
+  },
+  {
+    "number": 51,
+    "title": "Attendance marking for events and meetings",
+    "milestone": "M5: Events",
+    "labels": ["feature", "role: backend", "medium", "P2"],
+    "body": "## Description\n\nAfter an event, organisers mark who actually attended. Attendance can feed the contribution score (#63).\n\n## Acceptance criteria\n\n- [ ] Leads/admin can mark attendance for an event (present/absent per user)\n- [ ] Can mark people who did not RSVP\n- [ ] `GET` endpoint returns attendance for an event and for a user\n- [ ] Members cannot mark their own attendance\n\n## Depends on\n\n#49\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 3 (M5: Events)\n\n## Notes for beginners\n\nPre-fill the list from RSVPs to save organisers time.\n"
+  },
+  {
+    "number": 52,
+    "title": "Transaction model and API (income/expense, category, date, event link)",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nThe finance ledger records every rupee in and out. Build the transactions API that the ledger UI and dashboards use.\n\n## Acceptance criteria\n\n- [ ] `GET`, `POST`, `PATCH`, `DELETE /api/transactions` work\n- [ ] Fields: type (income/expense), amount, category, date, description, optional event\n- [ ] Amounts are stored safely (integer paise or Prisma `Decimal`, not float)\n- [ ] Validation: amount > 0, type is income or expense\n\n## Depends on\n\n#18\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nNever store money as a JavaScript float (0.1 + 0.2 !== 0.3). Read about storing money as integers.\n"
+  },
+  {
+    "number": 53,
+    "title": "Finance access control (admin and treasurer only; read-only summary for others)",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: backend", "medium", "P0"],
+    "body": "## Description\n\nFinance data is sensitive. Only super admin and treasurer may see or change the ledger; others get only a read-only summary.\n\n## Acceptance criteria\n\n- [ ] All transaction and reimbursement admin endpoints return 403 for non-admin/non-treasurer\n- [ ] `GET /api/finance/summary` returns totals only and is available to all logged-in users\n- [ ] Treasurer cannot access non-finance admin features (e.g. domain management)\n- [ ] Every finance change is recorded for the audit log (#62) or marked TODO\n\n## Depends on\n\n#52\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nAdd tests for these rules in #67; finance permissions are one of the most important things to get right.\n"
+  },
+  {
+    "number": 54,
+    "title": "Ledger UI: add, edit and list transactions with filters",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: frontend", "medium", "P1"],
+    "body": "## Description\n\nTreasurers manage the ledger through a table with add/edit forms and filters.\n\n## Acceptance criteria\n\n- [ ] Table of transactions with date, type, category, amount, event\n- [ ] Add and edit through a form with validation\n- [ ] Filter by type, category, date range and event\n- [ ] Running totals for the filtered rows\n- [ ] Only admin/treasurer can open the page\n\n## Depends on\n\n#52\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nFormat money with `Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' })`.\n"
+  },
+  {
+    "number": 55,
+    "title": "Event budget vs actual spending view",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: frontend", "medium", "P2"],
+    "body": "## Description\n\nFor each event, compare the planned budget with what was actually spent.\n\n## Acceptance criteria\n\n- [ ] Events can have a budget amount (coordinate the field with backend)\n- [ ] View shows budget, actual spend (sum of linked expenses) and difference\n- [ ] Over-budget events are highlighted (colour plus text)\n- [ ] Admin/treasurer only\n\n## Depends on\n\n#46, #52\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nNeeds a small API addition for budget; agree on it with the backend owner first.\n"
+  },
+  {
+    "number": 56,
+    "title": "Reimbursement request API and approval flow",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: backend", "hard", "P2"],
+    "body": "## Description\n\nMembers who pay out of pocket submit reimbursement requests; admin/treasurer approve or reject them, and approval creates an expense transaction.\n\n## Acceptance criteria\n\n- [ ] Members create requests with amount, reason, optional event and receipt link\n- [ ] Members see only their own requests; admin/treasurer see all\n- [ ] Approve/reject with a note; status: pending → approved/rejected → paid\n- [ ] Approving creates a linked expense transaction\n- [ ] A request cannot be approved twice\n\n## Depends on\n\n#52\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nUse a Prisma transaction (`prisma.$transaction`) so approval and the expense are created together or not at all.\n"
+  },
+  {
+    "number": 57,
+    "title": "Reimbursement UI (member submits, admin approves or rejects)",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: frontend", "medium", "P2"],
+    "body": "## Description\n\nMembers submit and track reimbursement requests; admin/treasurer review them.\n\n## Acceptance criteria\n\n- [ ] Members can submit a request and see the status of their requests\n- [ ] Admin/treasurer see a queue of pending requests\n- [ ] Approve/reject with a note\n- [ ] Status badges for pending, approved, rejected, paid\n\n## Depends on\n\n#56\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nReuse the status badge style from the task UI for consistency.\n"
+  },
+  {
+    "number": 58,
+    "title": "Finance dashboard with charts (monthly income vs expense, category breakdown)",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: frontend", "hard", "P2"],
+    "body": "## Description\n\nA visual overview of the chapter's money for admin and treasurer.\n\n## Acceptance criteria\n\n- [ ] Monthly income vs expense chart\n- [ ] Expense breakdown by category\n- [ ] Current balance card\n- [ ] Date range filter\n- [ ] Uses the same chart library as #41/#43\n\n## Depends on\n\n#52\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** hard\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nPrefer a bar chart over a pie for categories; bars are easier to compare.\n"
+  },
+  {
+    "number": 59,
+    "title": "CSV export for finance and task reports",
+    "milestone": "M6: Finance",
+    "labels": ["feature", "role: backend", "medium", "P2"],
+    "body": "## Description\n\nLeads and treasurers sometimes need data in a spreadsheet. Export filtered tasks and transactions as CSV.\n\n## Acceptance criteria\n\n- [ ] `GET /api/transactions/export.csv` (admin/treasurer) downloads filtered transactions\n- [ ] `GET /api/tasks/export.csv` downloads tasks the user may see\n- [ ] Values with commas, quotes and newlines are escaped correctly\n- [ ] Correct `Content-Type` and `Content-Disposition` headers\n\n## Depends on\n\n#26, #52\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M6: Finance)\n\n## Notes for beginners\n\nCSV escaping is easy to get wrong: wrap fields in quotes and double any quotes inside. Test with a value like `He said \"hi\", ok`.\n"
+  },
+  {
+    "number": 60,
+    "title": "Announcements board (chapter-wide and per-domain)",
+    "milestone": "M7: Extras and Polish",
+    "labels": ["feature", "role: frontend", "medium", "P2"],
+    "body": "## Description\n\nA place for leads and admins to post announcements, either to the whole chapter or to one domain.\n\n## Acceptance criteria\n\n- [ ] Admins post chapter-wide announcements; leads post to their domain\n- [ ] Members see chapter-wide plus their domains' announcements, newest first\n- [ ] Authors can edit or delete their posts\n- [ ] Small API built alongside (or paired with a backend teammate)\n\n## Depends on\n\n#18\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M7: Extras and Polish)\n\n## Notes for beginners\n\nThis needs a small API too; agree endpoints first. Render text safely (no raw HTML).\n"
+  },
+  {
+    "number": 61,
+    "title": "Notifications: in-app first, then email for assignments and deadlines",
+    "milestone": "M7: Extras and Polish",
+    "labels": ["feature", "role: backend", "hard", "P2"],
+    "body": "## Description\n\nTell users when something needs their attention: a task assigned, approved or rejected, or a deadline approaching. Start in-app; add email after.\n\n## Acceptance criteria\n\n- [ ] Notifications are created for: task assigned, task approved/rejected, comment on your task\n- [ ] `GET /api/notifications` and mark-as-read endpoints work\n- [ ] Navbar bell shows the unread count\n- [ ] Email for deadlines is a stretch goal, documented if not done\n\n## Depends on\n\n#26\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M7: Extras and Polish)\n\n## Notes for beginners\n\nLarge: do in-app first and treat email as a separate follow-up. Create notifications in one helper so every feature calls the same code.\n"
+  },
+  {
+    "number": 62,
+    "title": "Activity log and audit trail (especially finance and role changes)",
+    "milestone": "M7: Extras and Polish",
+    "labels": ["feature", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nRecord who did what and when for important actions, so admins can investigate mistakes or misuse.\n\n## Acceptance criteria\n\n- [ ] A `logActivity(userId, action, details)` helper writes to `activity_logs`\n- [ ] Logged: role changes, finance changes, task approvals, domain changes\n- [ ] `GET /api/activity` for super admin with filters by user and action\n- [ ] Logs cannot be edited or deleted through the API\n\n## Depends on\n\n#18\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M7: Extras and Polish)\n\n## Notes for beginners\n\nSearch the code for TODO comments left by #22, #30 and #53; they mark where to call the helper.\n"
+  },
+  {
+    "number": 63,
+    "title": "Contribution score and leaderboard",
+    "milestone": "M7: Extras and Polish",
+    "labels": ["feature", "role: backend", "medium", "P2"],
+    "body": "## Description\n\nReward participation with a simple score: completed tasks, on-time completions and event attendance.\n\n## Acceptance criteria\n\n- [ ] The scoring formula is written in `docs/` and agreed with the team\n- [ ] `GET /api/leaderboard` returns users ranked by score (overall and per domain)\n- [ ] Score is computed from existing data (no manual editing)\n- [ ] A leaderboard page shows the ranking\n\n## Depends on\n\n#44\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M7: Extras and Polish)\n\n## Notes for beginners\n\nKeep the formula simple and transparent; people will ask how it works.\n"
+  },
+  {
+    "number": 64,
+    "title": "Dark mode",
+    "milestone": "M7: Extras and Polish",
+    "labels": ["feature", "role: frontend", "easy", "P2"],
+    "body": "## Description\n\nAdd a dark theme using the dark colours from the design system, with a toggle that remembers the user's choice.\n\n## Acceptance criteria\n\n- [ ] Toggle in the navbar switches light/dark\n- [ ] Default follows the system setting (`prefers-color-scheme`)\n- [ ] Choice is saved in `localStorage`\n- [ ] All pages are readable in dark mode (contrast checked)\n\n## Depends on\n\n#7\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** easy\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M7: Extras and Polish)\n\n## Notes for beginners\n\nTailwind v4 dark mode docs: \"Toggling dark mode manually\" with a custom variant.\n"
+  },
+  {
+    "number": 65,
+    "title": "Responsive audit on mobile and tablet",
+    "milestone": "M7: Extras and Polish",
+    "labels": ["chore", "role: frontend", "medium", "P2"],
+    "body": "## Description\n\nMembers will use the portal on phones. Check every page at common sizes and fix layout problems.\n\n## Acceptance criteria\n\n- [ ] Every page checked at 375px, 768px and 1280px widths\n- [ ] A checklist of issues found is posted on this issue\n- [ ] Layout bugs are fixed (or filed as separate bug issues)\n- [ ] Tables scroll horizontally instead of breaking the layout on small screens\n\n## Depends on\n\n#45\n\n## Role / Difficulty / Priority\n\n- **Role:** frontend\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M7: Extras and Polish)\n\n## Notes for beginners\n\nUse the browser dev tools device toolbar. Fix with Tailwind responsive prefixes (`sm:`, `md:`).\n"
+  },
+  {
+    "number": 66,
+    "title": "Accessibility audit (contrast, keyboard navigation, labels)",
+    "milestone": "M7: Extras and Polish",
+    "labels": ["chore", "role: qa-docs", "medium", "P2"],
+    "body": "## Description\n\nMake sure the portal works for everyone, including keyboard and screen reader users.\n\n## Acceptance criteria\n\n- [ ] Run Lighthouse accessibility on the main pages and record scores\n- [ ] Every page can be used with keyboard only (Tab, Enter, Esc closes modals)\n- [ ] All inputs have labels and all images have alt text\n- [ ] Issues found are fixed or filed as bugs\n\n## Depends on\n\n#45\n\n## Role / Difficulty / Priority\n\n- **Role:** qa-docs\n- **Difficulty:** medium\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M7: Extras and Polish)\n\n## Notes for beginners\n\nTry navigating the app without a mouse for 10 minutes. WebAIM's checklist is a good reference.\n"
+  },
+  {
+    "number": 67,
+    "title": "Permission tests: every route as every role (member can't reach admin data)",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["chore", "role: qa-docs", "hard", "P0"],
+    "body": "## Description\n\nProve the permission matrix is enforced by testing API routes as each role. This catches the most damaging bugs: members seeing finance or admin data.\n\n## Acceptance criteria\n\n- [ ] Test setup creates users for each role and logs them in\n- [ ] For each protected route, tests check allowed roles get 2xx and others get 403/401\n- [ ] Finance and admin routes are fully covered\n- [ ] Tests run in CI\n\n## Depends on\n\n#18\n\n## Role / Difficulty / Priority\n\n- **Role:** qa-docs\n- **Difficulty:** hard\n- **Priority:** P0\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nUse Vitest + Supertest against the Express app (`src/app.js` is exported for this). A table of `[role, route, expectedStatus]` keeps it readable. May be large; split by module if needed.\n"
+  },
+  {
+    "number": 68,
+    "title": "Unit and integration tests for auth, tasks and finance APIs",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["chore", "role: backend", "hard", "P1"],
+    "body": "## Description\n\nAdd automated tests for the most important backend logic so changes in week 4 don't silently break things.\n\n## Acceptance criteria\n\n- [ ] Unit tests for pure logic (status transitions, permission checks, money calculations)\n- [ ] Integration tests for register/login/logout, task create/update/status, transaction create\n- [ ] Tests use a separate test database, not the dev database\n- [ ] `npm test` runs them and CI runs `npm test`\n\n## Depends on\n\n#26, #52\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nLarge: split auth/tasks/finance between people. Start with the pure functions; they are fastest to test.\n"
+  },
+  {
+    "number": 69,
+    "title": "End-to-end tests for main flows (login, assign, complete, approve)",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["chore", "role: qa-docs", "hard", "P1"],
+    "body": "## Description\n\nAutomate the most important user journey through the real UI: a lead assigns a task, a member completes it, the lead approves it.\n\n## Acceptance criteria\n\n- [ ] E2E tool chosen and installed (e.g. Playwright)\n- [ ] Test: login as lead, create and assign a task\n- [ ] Test: login as member, move task to In Review\n- [ ] Test: login as lead, approve to Done\n- [ ] Instructions to run the tests are in the README\n\n## Depends on\n\n#31\n\n## Role / Difficulty / Priority\n\n- **Role:** qa-docs\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nPlaywright docs: \"Getting started\". E2E setup takes time; it is fine to run these locally only rather than in CI.\n"
+  },
+  {
+    "number": 70,
+    "title": "Security review: input validation, password hashing, rate limiting, secrets check",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["chore", "role: backend", "medium", "P1"],
+    "body": "## Description\n\nReview the API for common security mistakes before deploying.\n\n## Acceptance criteria\n\n- [ ] Every endpoint validates its input (checklist posted on this issue)\n- [ ] Passwords use bcrypt with a sensible cost; no plain-text passwords anywhere\n- [ ] Login and password-reset are rate limited\n- [ ] No secrets in the repo (search history for `.env`, keys, passwords)\n- [ ] Security headers added (e.g. `helmet`)\n\n## Depends on\n\n#15\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nRead the OWASP Top 10 summary. `express-rate-limit` and `helmet` are small, common packages.\n"
+  },
+  {
+    "number": 71,
+    "title": "Demo seed data: realistic users, domains, tasks, events and transactions",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["chore", "role: backend", "easy", "P1"],
+    "body": "## Description\n\nThe final demo needs believable data. Extend the seed script with a demo dataset that shows every feature.\n\n## Acceptance criteria\n\n- [ ] Seed creates ~5 domains, ~20 users with varied roles, ~50 tasks across statuses\n- [ ] Includes upcoming and past events with RSVPs and attendance\n- [ ] Includes a month of transactions and a few reimbursements\n- [ ] Demo login credentials are listed in the README (demo accounts only)\n\n## Depends on\n\n#8\n\n## Role / Difficulty / Priority\n\n- **Role:** backend\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nHand-write a few records and loop for the rest. No real people's data.\n"
+  },
+  {
+    "number": 72,
+    "title": "Deploy staging and production with environment variables and a database",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["chore", "role: devops", "hard", "P1"],
+    "body": "## Description\n\nPut the portal online: a hosted PostgreSQL database, the API and the frontend, with secrets set as environment variables on the host.\n\n## Acceptance criteria\n\n- [ ] Hosted PostgreSQL created and migrations run\n- [ ] API deployed with env vars set on the host (not in the repo)\n- [ ] Frontend deployed and talking to the API (CORS and cookies work across domains)\n- [ ] Staging and production URLs in the README\n- [ ] Deploy steps documented so someone else can repeat them\n\n## Depends on\n\n#11\n\n## Role / Difficulty / Priority\n\n- **Role:** devops\n- **Difficulty:** hard\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nLarge and full of surprises (cookies across domains, CORS). Start early in week 4, not the last day. Check free tiers of hosting providers.\n"
+  },
+  {
+    "number": 73,
+    "title": "Bug bash: everyone tests for one hour and files bugs",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["chore", "role: qa-docs", "easy", "P1"],
+    "body": "## Description\n\nBefore the demo, the whole team spends one hour using the deployed site and filing every bug they find.\n\n## Acceptance criteria\n\n- [ ] A time is scheduled and announced\n- [ ] Testers are assigned roles (member, lead, admin, treasurer) so all views get tested\n- [ ] Every bug is filed with the Bug template and labelled\n- [ ] Bugs are triaged by priority afterwards\n\n## Depends on\n\n#72\n\n## Role / Difficulty / Priority\n\n- **Role:** qa-docs\n- **Difficulty:** easy\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nGood bug reports have steps to reproduce, expected vs actual, and a screenshot.\n"
+  },
+  {
+    "number": 74,
+    "title": "Final docs: README, setup guide, role-based user guide, API docs",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["docs", "role: qa-docs", "medium", "P1"],
+    "body": "## Description\n\nLeave the project in a state where the next team can pick it up. Update every doc to match what was actually built.\n\n## Acceptance criteria\n\n- [ ] README setup steps verified on a fresh clone\n- [ ] User guide for each role (member, lead, admin, treasurer) with screenshots\n- [ ] `docs/api.md` matches the real endpoints\n- [ ] `docs/data-model.md` and `docs/roles-and-permissions.md` are up to date\n\n## Depends on\n\nNone\n\n## Role / Difficulty / Priority\n\n- **Role:** qa-docs\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nCan start any time, but finish after features stop changing. Split the user guide by role between teammates.\n"
+  },
+  {
+    "number": 75,
+    "title": "Final demo script and presentation",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["docs", "role: lead", "medium", "P1"],
+    "body": "## Description\n\nPlan the final demo so it tells a clear story in the time available and shows each role.\n\n## Acceptance criteria\n\n- [ ] A written demo script with who presents what and for how long\n- [ ] Demo follows a story (e.g. plan an event: tasks assigned, completed, approved, budget tracked)\n- [ ] Uses demo seed data (#71) on the deployed site\n- [ ] One full rehearsal done; a backup recording exists in case the network fails\n\n## Depends on\n\n#73\n\n## Role / Difficulty / Priority\n\n- **Role:** lead\n- **Difficulty:** medium\n- **Priority:** P1\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nPractise switching between demo accounts; that is where demos usually stumble.\n"
+  },
+  {
+    "number": 76,
+    "title": "Retrospective and a backlog of v2 ideas",
+    "milestone": "M8: Testing, Deployment and Handover",
+    "labels": ["docs", "role: lead", "easy", "P2"],
+    "body": "## Description\n\nClose the project by reflecting as a team and capturing ideas for the next version.\n\n## Acceptance criteria\n\n- [ ] Retro held: what went well, what didn't, what to change\n- [ ] Notes added to `docs/retrospective.md`\n- [ ] v2 ideas filed as issues with a `v2` milestone or label\n- [ ] Each team member gives one piece of feedback to the mentors\n\n## Depends on\n\n#75\n\n## Role / Difficulty / Priority\n\n- **Role:** lead\n- **Difficulty:** easy\n- **Priority:** P2\n\n## Deadline\n\nEnd of week 4 (M8: Testing, Deployment and Handover)\n\n## Notes for beginners\n\nKeep the retro blameless: talk about process, not people.\n"
+  }
+]
