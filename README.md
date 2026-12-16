@@ -87,5 +87,6 @@ scripts/                Backlog setup scripts (issues.json, create-issues)
 - [CONTRIBUTING.md](CONTRIBUTING.md): branches, commits, pull requests, reviews
 - [docs/weekly-plan.md](docs/weekly-plan.md): the four-week plan
 - [docs/roles-and-permissions.md](docs/roles-and-permissions.md): who can do what
+- [docs/architecture.md](docs/architecture.md): how client, server and database fit together (diagrams)
 - [docs/data-model.md](docs/data-model.md): database tables
 - [docs/decisions.md](docs/decisions.md): technical decisions
