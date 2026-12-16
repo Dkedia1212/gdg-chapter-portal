@@ -65,6 +65,35 @@ Run these inside `client/` or `server/`:
 | `npm run format` | Format code with Prettier                                     |
 | `npm run build`  | Client: production build. Server: validate the Prisma schema. |
 
+## Data model
+
+The core tables and how they relate. Roles live in `memberships`, so a user can be a Member in one domain and a Lead in another. Full details: [docs/data-model.md](docs/data-model.md). More diagrams: [docs/architecture.md](docs/architecture.md).
+
+```mermaid
+erDiagram
+  users ||--o{ memberships : has
+  domains ||--o{ memberships : has
+  domains ||--o{ tasks : contains
+  tasks ||--o{ task_assignees : "assigned to"
+  users ||--o{ task_assignees : works_on
+  tasks ||--o{ task_comments : has
+  tasks ||--o{ task_attachments : has
+  events ||--o{ event_rsvps : has
+  users ||--o{ event_rsvps : makes
+  events ||--o{ attendance : records
+  events |o--o{ transactions : "budget for"
+  users ||--o{ reimbursements : requests
+  users ||--o{ notifications : receives
+  users ||--o{ activity_logs : performs
+  domains |o--o{ announcements : "scoped to"
+
+  memberships {
+    int user_id
+    int domain_id
+    string role "member or lead"
+  }
+```
+
 ## Folder map
 
 ```
