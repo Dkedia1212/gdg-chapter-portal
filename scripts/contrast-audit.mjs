@@ -11,7 +11,7 @@ const pairs = [
 ["danger label / surface","dangerText","dangerSurface",4.5],["danger button label / action","dangerOnAction","dangerAction",4.5],
 ["body text / subtle surface","text","subtle",4.5],["muted text / subtle surface","muted","subtle",4.5],
 ["control outline / canvas","control","canvas",3],["control outline / surface","control","surface",3],
-["divider / canvas","divider","canvas",3],["focus / canvas","primaryFocus","canvas",3],["focus / surface","primaryFocus","surface",3]
+["focus / subtle surface","primaryFocus","subtle",3],["focus / canvas","primaryFocus","canvas",3],["focus / surface","primaryFocus","surface",3]
 ];
 function lum(hex){const v=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]}
 function ratio(a,b){const v=[lum(a),lum(b)].sort((x,y)=>y-x);return (v[0]+.05)/(v[1]+.05)}
