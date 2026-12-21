@@ -2,7 +2,7 @@
 
 ## Passed
 
-- Contrast audit: 16 token pairings in Light and 16 in Dark (32 checks total).
+- Contrast audit: 17 token pairings in Light and 17 in Dark (34 checks total); all pass their configured thresholds.
 - CSS source integrity: balanced braces and required Tailwind/theme/component/accessibility hooks present.
 
 ## Not run / blocked

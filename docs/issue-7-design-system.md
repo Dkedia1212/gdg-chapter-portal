@@ -60,7 +60,7 @@ The stylesheet includes reusable starter classes for primary/secondary/tertiary/
 
 ## Accessibility / contrast
 
-A repeatable token-pair audit is provided at `scripts/contrast-audit.mjs`. It checks the documented primary text, muted text, status, button, disabled, focus and control-outline combinations in both themes. The expanded checked combinations pass: the weakest normal-text pairing in this audit is 4.88:1 (disabled label on disabled background), and the weakest non-text control-outline pairing is 4.24:1 (control outline on the light canvas), above the 3:1 non-text threshold. The control outline on the light surface is 4.54:1. These results apply only to the listed token pairings. This is a token-pair audit, not a guarantee for every arbitrary rendered combination. Before closing the issue, verify actual component foreground/background pairs and WCAG AA in the rendered UI.
+A repeatable token-pair audit is provided at `scripts/contrast-audit.mjs`. It checks 17 documented combinations in both themes (34 checks total): primary text, muted text, status, button, disabled, focus and control-outline pairings. All 34 checks pass their configured thresholds. The weakest normal-text pairing is 4.88:1 (disabled label on disabled background). The weakest non-text control-outline pairing is 4.24:1 (control outline on the light canvas), above the 3:1 non-text threshold. These results apply only to the listed token pairings. This is a token-pair audit, not a guarantee for every arbitrary rendered combination. Before closing the issue, verify actual component foreground/background pairs and WCAG AA in the rendered UI.
 
 ## Tailwind CSS v4 integration
 
@@ -80,7 +80,7 @@ Add the `dark` class to the document root or an app-shell ancestor to activate t
 - [x] Type scale documented.
 - [x] Button, input, card, table and modal designs and states documented in Figma.
 - [x] Tailwind v4 `@theme` tokens added to the project stylesheet.
-- [x] Expanded token-pair contrast audit for primary text, muted text, status, button hover, disabled, focus and control-outline pairs in both themes.
+- [x] Expanded 17-pair contrast audit (34 checks across both themes).
 - [ ] Run the actual Vite production build after dependencies are installed.
 - [ ] Verify all actual rendered component text and relevant UI contrast pairs in both themes.
 - [ ] Implement and test complete component states (including loading, error, focus management and keyboard behavior) as components are built.
