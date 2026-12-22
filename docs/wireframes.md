@@ -16,14 +16,14 @@
 |---|---|---|
 | Login | No dashboard sidebar | Email, password, Sign in, Sign in with Google, forgot password |
 | Member | Overview, My tasks, Deadlines, Events, My profile, Finance summary | Task statistics, assigned-task list, upcoming deadlines, events, read-only finance totals |
-| Domain Lead | Overview, My tasks, Domain tasks, Team members, Review queue, Events, Reports, Finance summary | Personal member items, domain task statistics, task tracker, review queue, team overview, read-only finance totals |
+| Domain Lead | Overview, My tasks, Domain tasks, Team members, Review queue, Deadlines, Events, Reports, My profile, Finance summary | Personal member items, domain task statistics, task tracker, review queue, team overview, deadlines, read-only finance totals |
 | Super Admin | Overview, Members, Domains, All tasks, Events, Finance, Settings | Member/domain/task/approval statistics, cross-domain task table, finance summary, admin activity |
 
 ## Roles and navigation behavior
 
 - Roles are assigned per domain. A person may be a Member in one domain and a Domain Lead in another.
 - The application uses one shared sidebar. It shows the union of navigation links permitted by the user's memberships and chapter-wide roles; users do not enter separate role-specific applications.
-- A Domain Lead continues to see their own member-level items, including **My tasks**, alongside lead tools.
+- A Domain Lead continues to see their own member-level items, including **My tasks**, **Deadlines**, **Events**, and **My profile**, alongside lead tools.
 - A Domain Lead who leads more than one domain can switch the active domain from the Domain Lead dashboard. The switcher changes the domain context for domain-scoped information and actions.
 - Super Admin and other chapter-wide permissions are additive to domain memberships.
 
@@ -40,4 +40,3 @@ The roles-and-permissions specification defines a read-only finance summary for 
 ## Source of truth
 
 The detailed permission boundaries are defined in `docs/roles-and-permissions.md`. These wireframes communicate navigation and information hierarchy; they do not replace server-side authorization.
-
