@@ -88,7 +88,7 @@ let failed = 0;
 let checked = 0;
 
 for (const [theme, tokens] of Object.entries(themes)) {
-  console.log("\\n" + theme.toUpperCase() + " THEME");
+  console.log("\n" + theme.toUpperCase() + " THEME");
 
   for (const [label, foreground, background, minimum] of pairs) {
     const ratio = contrastRatio(tokens[foreground], tokens[background]);
@@ -109,6 +109,6 @@ for (const [theme, tokens] of Object.entries(themes)) {
   }
 }
 
-console.log("\\n" + (checked - failed) + "/" + checked + " contrast checks passed.");
+console.log("\n" + (checked - failed) + "/" + checked + " contrast checks passed.");
 
 if (failed) process.exitCode = 1;
