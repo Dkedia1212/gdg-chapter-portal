@@ -17,7 +17,7 @@
 | Login | No dashboard sidebar | Email, password, Sign in, Sign in with Google, forgot password |
 | Member | Overview, My tasks, Deadlines, Events, My profile, Finance summary | Task statistics, assigned-task list, upcoming deadlines, events, read-only finance totals |
 | Domain Lead | Overview, My tasks, Domain tasks, Team members, Review queue, Deadlines, Events, Reports, My profile, Finance summary | Personal member items, domain task statistics, task tracker, review queue, team overview, deadlines, read-only finance totals |
-| Super Admin | Overview, Members, Domains, All tasks, Events, Finance, Settings | Member/domain/task/approval statistics, cross-domain task table, finance summary, admin activity |
+| Super Admin | Overview, Members, Domains, All tasks, Events, Finance, Settings | Member/domain/task/approval statistics, cross-domain task table (task creator shown as **Created by**), finance summary, admin activity |
 
 ## Roles and navigation behavior
 
@@ -35,6 +35,8 @@ The roles-and-permissions specification defines a read-only finance summary for 
 
 - These are low-fidelity wireframes for structure and information architecture, not final production UI.
 - Sample metric values and table rows are illustrative placeholders, not live portal data.
+- In the Super Admin recent-administration-activity list, the example label is **Event updated**. It describes an event update and does not imply an event-approval workflow or event status.
+- In the Super Admin cross-domain task table, **Created by** identifies the task creator; it does not represent the task's assignees.
 - Login uses a **Sign in with Google** button as well as email/password sign-in. There is no Remember me control; the application session remains active for seven days according to the login requirements.
 
 ## Source of truth
