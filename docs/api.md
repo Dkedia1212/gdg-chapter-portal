@@ -561,3 +561,190 @@ id,title,domain,status,priority,deadline
 Errors: `400` (invalid filter), `401`. Register this route before `/api/tasks/:id`.
 
 ---
+
+## Events
+
+### Event object
+
+```json
+{
+  "id": 5,
+  "title": "Winter Hackathon",
+  "description": "24-hour build event",
+  "location": "Main auditorium",
+  "startsAt": "2027-01-15T04:30:00Z",
+  "endsAt": "2027-01-16T04:30:00Z",
+  "domainId": null,
+  "myRsvp": null
+}
+```
+
+`domainId: null` means chapter-wide: only admin can manage it. `myRsvp` is `attending`, `volunteer` or `null`. The event budget is not part of this object: it has its own finance endpoints.
+
+### GET /api/events?from=&to=&domainId=
+
+**Who:** Logged in. Soonest first. Returns events that end at or after `from` and start at or before `to`, so an event that is happening now stays in the list. `from` defaults to now. `from` and `to` are ISO 8601 timestamps, like `startsAt`. Not paginated: use `from` and `to` to limit the range. Request body: none.
+
+Response `200`:
+
+```json
+{ "data": [] }
+```
+
+Each item in `data` is an [Event object](#event-object). Errors: `400`, `401`.
+
+### GET /api/events/:id
+
+**Who:** Logged in. Request body: none.
+
+Response `200`: [Event object](#event-object). Errors: `401`, `404`.
+
+### POST /api/events
+
+**Who:** Admin; lead (must send their own `domainId`). Only admin can use `domainId: null` for a chapter-wide event. Leaving out `domainId` is the same as `null`, so a lead who forgets it gets `403`. Required fields: `title`, `startsAt` and `endsAt`. Everything else is optional.
+
+Request:
+
+```json
+{
+  "title": "Winter Hackathon",
+  "description": "24-hour build event",
+  "location": "Main auditorium",
+  "startsAt": "2027-01-15T04:30:00Z",
+  "endsAt": "2027-01-16T04:30:00Z",
+  "domainId": null
+}
+```
+
+Response `201`: [Event object](#event-object). Errors: `400` (end not after start), `401`, `403`.
+
+### PATCH /api/events/:id
+
+**Who:** Admin; lead (their domain's events). A lead cannot make an event chapter-wide or move it to a domain they don't lead (`403`). Linked tasks keep their own domain and stay linked.
+
+Request:
+
+```json
+{
+  "title": "Winter Hackathon 2027",
+  "description": "24-hour build event",
+  "location": "Seminar hall",
+  "startsAt": "2027-01-15T05:30:00Z",
+  "endsAt": "2027-01-16T05:30:00Z",
+  "domainId": 2
+}
+```
+
+Response `200`: [Event object](#event-object). Errors: `400`, `401`, `403`, `404`.
+
+### DELETE /api/events/:id
+
+**Who:** Admin; lead (their domain's events). Linked tasks, transactions and reimbursements are kept and lose their event link (`eventId` becomes `null`). RSVPs and attendance records are deleted. Request body: none.
+
+Response `200`:
+
+```json
+{ "message": "Event deleted" }
+```
+
+Errors: `401`, `403`, `404`.
+
+### POST /api/events/:id/rsvp
+
+**Who:** Logged in (own RSVP). One per user; posting again changes it.
+
+Request:
+
+```json
+{ "type": "volunteer" }
+```
+
+Response `201` (new) or `200` (changed):
+
+```json
+{ "eventId": 5, "type": "volunteer" }
+```
+
+Errors: `400`, `401`, `404`.
+
+### DELETE /api/events/:id/rsvp
+
+**Who:** Logged in (own RSVP). Request body: none.
+
+Response `200`:
+
+```json
+{ "message": "RSVP cancelled" }
+```
+
+Errors: `401`, `404`.
+
+### GET /api/events/:id/rsvps
+
+**Who:** Admin; lead (their domain's events). Request body: none.
+
+Response `200`:
+
+```json
+{ "data": [{ "userId": 7, "name": "Asha Rao", "avatarUrl": null, "type": "volunteer" }] }
+```
+
+Errors: `401`, `403`, `404`.
+
+### GET /api/events/:id/tasks
+
+**Who:** Logged in (filtered by visibility). Request body: none.
+
+Response `200`:
+
+```json
+{ "data": [] }
+```
+
+Each item in `data` is a [Task object](#task-object). Users with no domain get an empty list. Errors: `401`, `404`.
+
+### GET /api/events/:id/attendance
+
+**Who:** Admin; lead (their domain's events). Request body: none.
+
+Response `200`:
+
+```json
+{ "data": [{ "userId": 7, "name": "Asha Rao", "status": "present" }] }
+```
+
+Errors: `401`, `403`, `404`.
+
+### PUT /api/events/:id/attendance
+
+**Who:** Admin; lead (their domain's events). Creates or updates the listed users. Users do not need an RSVP. The database stores `status` as a boolean `present` (`true` or `false`).
+
+Request:
+
+```json
+{ "records": [{ "userId": 7, "status": "present" }] }
+```
+
+`status` is `present` or `absent`.
+
+Response `200`:
+
+```json
+{ "data": [{ "userId": 7, "name": "Asha Rao", "status": "present" }] }
+```
+
+Errors: `400`, `401`, `403`, `404`.
+
+### GET /api/users/:id/attendance
+
+**Who:** That user; admin; lead of a domain the user belongs to. Request body: none.
+
+Response `200`:
+
+```json
+{ "data": [{ "eventId": 5, "title": "Winter Hackathon", "status": "present" }] }
+```
+
+Errors: `401`, `403`, `404`.
+
+---
