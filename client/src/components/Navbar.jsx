@@ -1,6 +1,13 @@
 import { Link } from 'react-router'
 
-export default function Navbar({ isSidebarOpen, onToggleSidebar }) {
+export default function Navbar({
+  isSidebarOpen,
+  onToggleSidebar,
+  theme,
+  onToggleTheme,
+}) {
+  const nextTheme = theme === 'dark' ? 'light' : 'dark'
+
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-neutral-divider bg-neutral-surface px-4">
       <div className="flex min-w-0 items-center gap-3">
@@ -34,12 +41,54 @@ export default function Navbar({ isSidebarOpen, onToggleSidebar }) {
           GDG Chapter Portal
         </Link>
       </div>
-      <Link
-        to="/profile"
-        className="text-small-label font-semibold shrink-0 rounded-md px-3 py-1.5 text-neutral-muted hover:bg-neutral-subtle hover:text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
-      >
-        Profile
-      </Link>
+      <div className="flex shrink-0 items-center gap-1">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={`Switch to ${nextTheme} mode`}
+          aria-pressed={theme === 'dark'}
+          title={`Switch to ${nextTheme} mode`}
+          className="rounded-md p-2 text-neutral-muted hover:bg-neutral-subtle hover:text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
+        >
+          {theme === 'dark' ? (
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                strokeLinecap="round"
+                d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              />
+            </svg>
+          ) : (
+            <svg
+              className="h-5 w-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"
+              />
+            </svg>
+          )}
+        </button>
+        <Link
+          to="/profile"
+          className="text-small-label font-semibold rounded-md px-3 py-1.5 text-neutral-muted hover:bg-neutral-subtle hover:text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
+        >
+          Profile
+        </Link>
+      </div>
     </header>
   )
 }
