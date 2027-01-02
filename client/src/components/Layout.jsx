@@ -3,9 +3,49 @@ import { Outlet } from 'react-router'
 import Navbar from './Navbar.jsx'
 import Sidebar from './Sidebar.jsx'
 
+function getInitialTheme() {
+  try {
+    const savedTheme = window.localStorage.getItem('theme')
+    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme
+  } catch {
+    // Storage can be unavailable in private browsing or restricted environments.
+  }
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export default function Layout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [theme, setTheme] = useState(getInitialTheme)
   const close = () => setIsSidebarOpen(false)
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+
+    let savedTheme
+    try {
+      savedTheme = window.localStorage.getItem('theme')
+    } catch {
+      savedTheme = 'unavailable'
+    }
+
+    if (savedTheme === 'light' || savedTheme === 'dark') return undefined
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
+    const handleThemeChange = (event) => setTheme(event.matches ? 'dark' : 'light')
+    mediaQuery.addEventListener('change', handleThemeChange)
+    return () => mediaQuery.removeEventListener('change', handleThemeChange)
+  }, [theme])
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(nextTheme)
+    try {
+      window.localStorage.setItem('theme', nextTheme)
+    } catch {
+      // The theme still changes for this session when storage is unavailable.
+    }
+  }
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(min-width: 768px)')
@@ -35,6 +75,8 @@ export default function Layout() {
       <Navbar
         isSidebarOpen={isSidebarOpen}
         onToggleSidebar={() => setIsSidebarOpen((open) => !open)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
       <div className="relative flex flex-1">
         {isSidebarOpen && (
